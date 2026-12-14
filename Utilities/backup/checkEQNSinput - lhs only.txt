@@ -1,0 +1,36 @@
+Saved 5/16/26 in case it is useful
+
+// checkEQNSinput --------------------------------------------------------------
+function checkEQNSinput(Ustringlocal,xvars,rhsU) {
+    let msg = "okay";
+    let [rowsU] = Ustringlocal.split(/\r?\n/);    // line break and newline
+    console.log("rowsU: "+rowsU);
+    let lenU = rowsU.length;
+    let lenX = xvars.length;
+    if (lenU !== lenX) {
+        msg = "Wrong number of equations. See X list.";
+        return
+    }
+    for (let i=0; i<lenU; i++) {
+        let [lhsi,rhsi] = rowsU[i].split("=");
+        // process lhs term, e.g.,   "dL1/dt"
+            console.log("lhsi before = "+lhsi);
+        let lhsi1 = lhsi.slice(1);       // cut first character
+            console.log("lhsi1 = "+lhsi1);
+        let lhsi2 = lhsi1.slice(0,-3);    // remove last 3 chars
+            console.log("lhsi2 = "+ lhsi2);
+        let find = false;
+        for (let j=0; j<lenX; j++) {
+            if (lhsi === xvars[j]) { find = true;}
+        }
+        if ( !find ) {
+            msg = "Bad variable name: "+lhsi;
+            return
+        }
+        if (lhsi !== xvars[i]) {
+            msg = "Equations are out of order. See X list.";
+            return
+        }
+    }
+    return msg;
+}

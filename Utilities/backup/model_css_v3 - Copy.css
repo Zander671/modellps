@@ -1,0 +1,266 @@
+/* File: Section 1>model_css_v2.css    09/12/2026 --------------------------- */
+/* Notes
+   1. '.' denotes class; '#' denotes id.
+   2. To suppress auto insertion of line before and after <p> tag, use
+      'display:inline;'.
+   3. 060426: canvas3 added.
+   4. 061126: text-copy prevented
+   5. 081026: added CHECK button formatting
+   6. 082526: made 'pText' -> standard p format 
+*/
+/* general styling ========================================================== */
+html {
+    font-family: Calibri, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+body {
+    max-width: 800px;   /* superceded by main-width spec */
+    background-color:lightgray;
+    /* Disable text selection for entire page to prevent copying of EQNS */
+    -webkit-touch-callout: none;    /* iOS Safari */
+    -webkit-user-select: none;   /* Safari, Chrome, Opera */
+    -moz-user-select: none;      /* Firefox */
+    -ms-user-select: none;       /* IE / Old Edge */
+    user-select: none;           /* Standard syntax */
+}
+
+main {
+    background-color: lightblue;
+    border-radius: 0px;
+    position: absolute;
+    width:860px;
+    margin: 0px;
+    padding: 0px;
+}
+/* box styling -------------------------------------------------------------- */
+/* box width and height include border and padding; now standard practice ----*/ 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+/* div styling -------------------------------------------------------------- */
+/* Create two equal columns that float next to each other */
+.column {
+  float: left;
+  width: 300px;     /* default only; set in html */
+  padding: 0px;    /* default only; set in html */
+}
+#column1 {
+  width: 420px;
+  padding: 0px 0px 6px 0px;
+}
+#column2 {
+  width: 420px;
+  padding: 0px 0px 6px 0px;
+}
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+ 
+div {
+    text-align: center;
+}
+.divPanel {
+    border: solid blue 3px;
+    border-radius: 6px;
+    background-color: whitesmoke;
+    margin: 6px 4px 0px 4px;
+}
+.divSetup {
+    text-align: center;
+    padding: 0px;
+    margin-top: 6px;
+}
+
+/* p styling ---------------------------------------------------------------- */
+p {
+    text-align: left;
+    margin: 4px 0px 4px 0px;
+}
+.pCenter {
+    text-align: center;
+}
+.pLeft {
+    padding-left: 6px;
+}
+.pSetup {
+    text-align: left;
+    font-size:16px;
+    padding: 4px;
+    margin: 0px; 
+    border: solid green 0px; 
+}
+.pText {
+    margin: 4px 0px 4px 0px;
+}
+/* button styling ---------------------------------------------------------- */
+button {
+    text-align:center;
+}
+.btnCheck {
+    background-color: #f2f2f2;
+    /*background-color: #ffd580;*/
+    color: black;
+    border: solid black 2px;
+    border-radius: 4px;
+    height: 21px;
+    font-weight: 650;
+    font-size: 14px;
+    padding:2px 3px 2px 3px;
+    margin: 4px 3px 4px 3px;
+    box-shadow:1px 1px grey;
+}
+.btnControl {
+    background-color: #f2f2f2;
+    color: black;
+    border: solid blue 2px;
+    border-radius: 8px;
+    height: 26px;
+    font-weight: 630;
+    font-size: 16px;
+    padding:3px 6px 3px 6px;
+    margin: 4px 3px 4px 3px;
+    box-shadow:1px 1px grey;
+    /*box-shadow:2px 3px #1a1a1a;*/
+}
+.btnSelect {
+    background-color: #f2f2f2;
+    color: blue;
+    border: solid blue 3px;
+    border-radius: 10px;
+    height: 16px;
+    font-weight: 530;
+    font-size: 16px;
+    padding:3px 6px 3px 6px;
+    margin: 4px 3px 4px 3px;
+    box-shadow:2px 2px grey;
+}
+
+.inline-element {
+    display: inline-block;
+    vertical-align: middle;
+}
+/* header/footer styling -----------------------------------------------------*/
+#divHeader {
+    padding: 6px 0px 6px 0px;
+    text-align:center;
+}
+#pHeader {
+    font-size: 20px;
+    font-weight: 550;
+    color: blue;
+    margin: 0px;
+    text-align:center;
+}
+#divFooter {
+    padding: 6px 0px 6px 0px;
+    margin: 6px;
+}
+#pFooter {
+    font-size: 14px;
+    color: blue;
+    margin: 0px;
+    text-align:center; 
+    border: solid red 0px;
+}
+/* Text section styling ----------------------------------------------------- */
+.divText {
+    text-align: left;
+    padding: 6px 15px 6px 15px;
+}
+
+/* canvas styling ----------------------------------------------------------- */
+#model-container1 {
+    position: relative;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    margin-left: 4px;
+    width: 404px;
+    height: 404px;
+    border: 0px solid blue;
+}
+#canvasm1 {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    z-index: 1;
+    pointer-events:none;
+    background-color: whitesmoke;
+    border:solid blue 3px;
+}
+#canvasm2 {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    z-index: 2;
+    pointer-events:none;
+    background-color: transparent;
+}
+#canvasm3 {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    z-index: 3;
+    pointer-events:none;
+    background-color: transparent;
+}
+/* canvas styling for plotting ---------------------------------------------- */
+.canvasp {
+    position: relative;
+    margin: 4px 2px 2px 2px;
+    border:2px solid black;
+    z-index: 1;
+    pointer-events:none;
+    /*background-color: whitesmoke;*/
+    background-color: white;
+    /*background-color: rgb(222, 222, 241);    /*  0.1 transparent */
+} 
+#canvasp1 {
+    margin: 4px 2px 2px 2px;
+}
+#canvasp2 {
+    margin: 2px 2px 4px 2px;
+}
+
+/* input specs styling -------------------------------------------------------*/
+input[type="text"] {
+    font-size: 16px;
+}
+.input6 {
+    size: 6;
+}
+/*
+.chwidth6 {
+    width: 6ch;
+}*/
+/* span specs for SETUP and RUN panels -------------------------------------- */
+span {
+    display: inline-block;
+    width:150px;
+    text-align: left;
+    padding-left: 0px;
+}
+.spanLeft {
+    width: 200px;
+    border: 0px solid red;
+    padding-left: 6px;
+}
+.spanCenter {
+    width:60px;
+    font-weight: bold;
+    border: 0px solid green;
+
+}
+.spanRight {
+    width:90px;
+    border: 0px solid blue;   
+}
+.spanmsg {
+    width: 160px;
+    border: 0px solid blue;
+}
+/* -------------------------------------------------------------------------- */
