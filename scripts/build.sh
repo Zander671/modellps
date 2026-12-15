@@ -13,7 +13,7 @@ echo
 
 cat >dist/index.html <<EOF
 <!doctype html>
-</html>
+<html>
   <head>
     <meta charset="UTF-8" />
     <title>Mechanics Problems</title>
@@ -38,3 +38,4 @@ cat >>dist/index.html <<EOF
   </body>
 </html>
 EOF
+echo 'Generated: index.html'
