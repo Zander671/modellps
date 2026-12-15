@@ -24,13 +24,13 @@ EOF
 
 for js_file in Model_*/*.js; do
     base="$(basename "${js_file}" .js)"
-    html="dist/${base}.html"
     cp "${js_file}" "dist/${base}.js"
     sed "s/{{__MODEL_JS_FILE__}}/${base}.js/" "Utilities/template.html" \
-        >"${html}"
-    printf 'Emitted: %s\n' "${html}"
+        >"dist/${base}.html"
+    printf 'Emitted: %s\n' "dist/${base}.html"
     printf 'Copied: %s => %s\n' "${js_file}" "dist/${base}.js"
-    printf '<a href="%s">%s</a>\n' "${html}" "${base}" >>dist/index.html
+    printf '<li><a href="%s">%s</a></li>\n' "${base}.html" "${base}" \
+           >>dist/index.html
 done
 
 cat >>dist/index.html <<EOF
