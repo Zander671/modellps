@@ -1,6 +1,11 @@
 name: Build And Upload
 on: push
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build:
     if: ${{ github.event.ref == 'refs/heads/implement-gh-actions' }}
