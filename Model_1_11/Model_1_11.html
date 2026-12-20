@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- MLpDSs> Section_1> Model_1_11 --- 12/18/26 ------------------------------->
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../Utilities/model_css_v5.css">
+    <title>Tab header</title>
+</head>
+
+<body class="scroll-box";>
+    <div class="divHeader">
+        <span id="spanHeader"></span>
+        <span id="spanSessionId"></span>
+    </div>
+
+    <div class="container">
+
+    <!-- Column 1 ------------------------------------------------------------->
+    <div class="col-1">
+        <!-- MODEL canvas ----------------------------------------------------->
+        <div class="divPanel" id="model-container1">
+            <canvas id="canvasm1" width="400px" height="400px"></canvas>
+            <canvas id="canvasm2" width="400px" height="400px"></canvas>
+        </div>
+        <!-- SETUP control panel ---------------------------------------------->
+        <div class="divPanel">
+            <button class="btnControl inline-element" id="buttonABOUT">ABOUT</button>        
+            <button class="btnControl inline-element" id="buttonPARAMS">PARS</button>
+            <button class="btnControl inline-element" id="buttonINPUTS">INPUTS</button>
+            <button class="btnControl inline-element" id="buttonCOORDS">COORDS</button>     
+        </div>
+        <!-- ABOUT panel ------------------------------------------------------>
+        <div class="divPanel divText" id="divAbout" style.display="none">
+            <p id="pDescription"></p>
+        </div>
+        <!-- PARAMETERS ------------------------------------------------------->
+        <div class="divPanel divText" id="divParams" style.display="block">
+            <p id="pParameters"></p>
+        </div>
+        <!-- INPUTS panel ----------------------------------------------------->
+        <div class="divPanel divText" id="divInputs" style.display="block">
+            <p id="pInputs"></p>
+        </div>
+        <!-- MAXMIN panel ----------------------------------------------------->
+        <div class="divPanel" id="containerMaxMin" style.display="block" style="padding:10px;">
+            <p id="pmsgMaxMin"></p>
+        </div>
+        <!-- TABLE panel ------------------------------------------------------>
+        <!-- This is here for layout convenience, not flow logic. ------------->
+        <div class="divPanel" id="containerTable" style.display="block" style="padding:10px;">
+            <p id="pmsgTable1"></p>
+        </div>  
+    </div>
+
+    <!-- Column 2 ===========================================================-->
+    <div class="col-2">
+        <!-- SETUP control panel ---------------------------------------------->
+        <div class="divPanel"> 
+            <button class="btnControl inline-element" id="buttonSTATE">STATE</button>            
+            <button class="btnControl inline-element" id="buttonSTATEEQNS">STATE EQS</button>
+            <button class="btnControl inline-element" id="buttonSTSTATE">STEADY-STATE</button>
+            <button class="btnControl inline-element" id="buttonSIM">SIMULATE</button>
+        </div>
+
+        <!-- STATE VBLS panel ------------------------------------------------->
+        <div class="divPanel divText" id="divState" style.display="block">
+            <p id="msg1State"></p>    
+            <p id="msg2State"></p>
+        </div>
+
+        <!-- STATE EQNS panel ------------------------------------------------->
+        <div class="divPanel divText" id="divStateEqns" style.display="block">
+            
+            <p><textarea id="StateEqnsUser" name="StateEqnsUser" rows="4" cols="45" style="font-size:14px;"></textarea></p>
+
+            <button class="btnCheck inline-element" id="buttonCheckStateEqns" onclick="doCheck('StateEqnsUser','msg1StateEqns','msg2StateEqns','StateEqnsSys')">CHECK</button>&ensp;                 
+            <button class="btnCheck inline-element" id="buttonHelpStateEqns" onclick="doHelp('msg2StateEqns')">HELP</button>&ensp;
+            <button class="btnCheck inline-element" id="buttonShowStateEqns" onclick="doShow('msg3StateEqns')">SHOW</button>&ensp;
+            <button class="btnCheck inline-element" id="buttonResetStateEqns" onclick="doReset('StateEqnsUser','msg1StateEqns','msg2StateEqns','msg3StateEqns')">RESET</button>&ensp;
+            <button class="btnControl inline-element" id="buttonSYSEQNS">SYS EQS</button>
+
+            <p id="msg1StateEqns"></p>    
+            <p id="msg2StateEqns"></p>
+            <p id="msg3StateEqns"></p>
+        </div>
+
+        <!-- SYS EQNS panel --------------------------------------------------->
+        <div class="divPanel divText" id="divSysEqns" style.display= "block">
+            <p><strong>Component Equations</strong></p>
+            <!-- selection buttons -------------------------------------------->
+            <p><button class="btnCheck inline-element" id="buttonMass">Mass</button>&ensp;
+            <button class="btnCheck inline-element" id="buttonSpring">Spring</button>&ensp;
+            <button class="btnCheck inline-element" id="buttonDamper">Damper</button>&ensp;
+            <button class="btnCheck inline-element" id="buttonAux">Aux</button></p>
+            
+            <!-- panel for component output eqns ------------------------------>
+            <div class="divText" id="divMass" style.display="block">         
+                <p id="eqnsMass"></p>
+            </div>
+            <div class="divText" id="divSpring" style.display="block">             
+                <p id="eqnsSpring"></p>
+            </div>
+            <div class="divText" id="divDamper" style.display="block">
+                <p id="eqnsDamper"></p>
+            </div>
+            <div class="divText" id="divAux" style.display="block">
+                <p id="eqnsAux"></p>
+            </div>
+        </div>    
+
+        <!-- STEADY-STATE panel ----------------------------------------------->
+        <div class="divPanel divText" id="divSteadyState" style.display="block">
+            <p><strong>Steady-state results</strong></p>
+            <p><textarea id="SteadyStateUser" name="SteadyStateUser" rows="4" cols="45" style="font-size:14px;"></textarea></p>
+
+            <button class="btnCheck inline-element" id="buttonCheckSteadyState" onclick="doCheck('SteadyStateUser','msg1SteadyState','msg2SteadyState','SteadyStateSys')">CHECK</button>&emsp;                 
+            <button class="btnCheck inline-element" id="buttonHelpSteadyState" onclick="doHelp('msg2SteadyState')">HELP</button>&emsp;
+            <button class="btnCheck inline-element" id="buttonShowSteadyState" onclick="doShow('msg3SteadyState')">SHOW</button>&emsp;
+            <button class="btnCheck inline-element" id="buttonResetSteadyState" onclick="doReset('SteadyStateUser','msg1SteadyState','msg2SteadyState','msg3SteadyState')">RESET</button></p>
+            <p id="msg1SteadyState"></p>
+            <p id="msg2SteadyState"></p>
+            <p id="msg3SteadyState"></p>
+        </div>
+
+        <!-- SIMULATE panel --------------------------------------------------->
+        <div class="divPanel divText" id="divSim" style.display="block">
+            <p><strong>Initial Conditions: &emsp;</strong>
+                <input type="text" id="textICs" style="vertical-align: middle; width: 24ch;">&ensp;
+                <button class="btnCheck inline-element" id="buttonICs">Enter</button>
+            </p>
+            <p id="msg1ICs"></p>
+
+            <p><strong>Time start,end:&emsp;</strong>&emsp;
+                <input type="text" id="textRun" style="vertical-align: middle; width: 24ch;">&ensp;
+                <button class="btnCheck inline-element" id="buttonRUN">RUN</button>&emsp;<span id="spanRUN"></span>
+            </p>
+            <p id="pRunmsg1"></p>
+
+            <p><strong>Display variables:&emsp;</strong>
+                <input type="text" id="textDisplay" style="vertical-align: middle; width: 24ch;">&ensp;
+                <button class="btnCheck inline-element" id="buttonPLOT">PLOT</button>
+            </p>
+            <p id="pPlotmsg1"></p>
+            <p id="pPlotmsg2"></p>
+
+            <p><strong>Run results:&ensp;</strong>&emsp; &emsp;
+                <button class="btnCheck inline-element" id="buttonMaxMin" onclick="doRunMaxMin()">Max/Min</button>&emsp;&emsp;
+                <button class="btnCheck inline-element" id="buttonTABLE")>TABLE</button>                         
+            </p>
+            <p id="pTablemsg1"></p>        
+        </div>
+
+        <!-- MAXMIN panel ----------------------------------------------------->
+        <div class="divPanel" id="divRun" style.display="block">
+            <p id="pRunheader"></p>
+            <p id="pRunmsg1"></p>
+            <p id="pRunmsg2"></p>
+            <p id="pRunmsg3"></p>
+            <p id="pRunmsg4"></p>
+        </div>
+    
+        <!-- PLOT panel ------------------------------------------------------->
+        <canvas class="canvasp" id="canvasp1" width="510px" height="250px"></canvas>
+        <canvas class="canvasp" id="canvasp2" width="510px" height="250px"></canvas>
+
+    </div>    
+      
+    <script src="../Utilities/Utilities_draw.js"></script>
+    <script src="../Utilities/Utilities_drawComponents.js"></script>
+    <script src="../Utilities/Utilities_EQNS_2.js"></script>
+    <script src="../Utilities/Utilities_sim_v1.js"></script>
+    
+    <script src="model_data_1_11.js"></script>
+    <script src="../Utilities/Process_eqns_v2.js"></script>
+    <script src="../Utilities/Process_sim_v2.js"></script>
+ 
+</body>
+</html>
